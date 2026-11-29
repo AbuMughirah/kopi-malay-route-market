@@ -1,5 +1,5 @@
 import { useI18n } from "@/hooks/use-i18n";
-import { catName } from "@/lib/i18n/dictionary";
+import { catName, fill } from "@/lib/i18n/dictionary";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { categoriesQuery, productsQuery } from "@/lib/queries";
@@ -39,27 +39,27 @@ export function ShopView({ category, search }: { category?: string; search: Shop
   return (
     <div className="mx-auto max-w-7xl px-4 py-8">
       <h1 className="font-display text-3xl font-bold uppercase md:text-5xl">{current ? catName(lang, current.slug, current.name) : t("cat.all")}</h1>
-      {search.q && <p className="mt-2 text-muted-foreground">Results for “{search.q}”</p>}
+      {search.q && <p className="mt-2 text-muted-foreground">{fill(t("shop.results"), { q: search.q })}</p>}
       <div className="mt-6 flex items-center gap-4">
         <div className="-mx-4 flex flex-1 gap-2 overflow-x-auto px-4 pb-1">
-          <Link to="/shop" search={{ q: search.q }} className={`${tab} ${!category ? on : off}`}>All</Link>
+          <Link to="/shop" search={{ q: search.q }} className={`${tab} ${!category ? on : off}`}>{t("shop.all")}</Link>
           {categories.map((c) => (
             <Link key={c.slug} to="/shop/$category" params={{ category: c.slug }} search={{ q: search.q }} className={`${tab} ${category === c.slug ? on : off}`}>{catName(lang, c.slug, c.name)}</Link>
           ))}
         </div>
         <select
-          aria-label="Sort"
+          aria-label={t("shop.sort")}
           value={search.sort ?? "featured"}
           onChange={(e) => navigate({ to: ".", search: (prev: ShopSearch) => ({ ...prev, sort: e.target.value === "featured" ? undefined : (e.target.value as ShopSearch["sort"]) }) })}
           className="hidden rounded-md border bg-card px-3 py-1.5 text-sm sm:block"
         >
-          <option value="featured">Featured</option>
-          <option value="price-asc">Price: low to high</option>
-          <option value="price-desc">Price: high to low</option>
+          <option value="featured">{t("shop.featured")}</option>
+          <option value="price-asc">{t("shop.priceAsc")}</option>
+          <option value="price-desc">{t("shop.priceDesc")}</option>
         </select>
       </div>
       {list.length === 0 ? (
-        <p className="py-20 text-center text-muted-foreground">No products found.</p>
+        <p className="py-20 text-center text-muted-foreground">{t("shop.empty")}</p>
       ) : (
         (sections ?? [{ title: "", items: list }]).map((sec) => (
           <section key={sec.title || "all"} className="mt-8">
