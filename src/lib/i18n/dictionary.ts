@@ -6,6 +6,9 @@ export const LANG_NAME: Record<Lang, string> = { en: "English", ms: "Bahasa Mela
 export const LANG_STORAGE_KEY = "km_lang";
 
 const en = {
+  "sz.button": "Change size", "sz.title": "Change apparel size", "sz.rules": "Size exchange only, before your order is verified. The price stays the same. No cash refund or store credit.",
+  "sz.loading": "Loading sizes…", "sz.empty": "No sizes can be changed on this order. Please contact us on WhatsApp.", "sz.current": "(now Size {s})", "sz.soldOut": " · Sold out", "sz.cancel": "Cancel", "sz.confirm": "Confirm size change", "sz.saving": "Saving…", "sz.success": "Size changed. Our team has been notified.", "sz.error": "Could not change the size. Please try again.",
+  "sz.notFound": "Order not found.", "sz.locked": "This order is already verified or shipped. Please contact us on WhatsApp to change the size.", "sz.same": "That is already the size on your order.", "sz.duplicate": "This order already has that size for this item. Please contact us on WhatsApp.", "sz.limit": "You can change sizes up to {n} times per order. Please contact us on WhatsApp.", "sz.justSoldOut": "Sorry, that size just sold out. Please pick another size.", "sz.notApparel": "Only apparel sizes can be changed.",
   "wb.title": "Receive 5% Discount When You Sign Up!", "wb.create": "Create account", "wb.code": "CODE", "wb.copy": "Copy", "wb.copied": "Promo code {code} copied", "wb.copyFallback": "Your code: {code}", "wb.imageAlt": "Mae Hong Son Loop curves", "wp.close": "Close", "wp.body": "Members get 5% off their first order. Sign in and use {code} at checkout.",
   "shop.all": "All", "shop.results": "Results for “{q}”", "shop.sort": "Sort", "shop.featured": "Featured", "shop.priceAsc": "Price: low to high", "shop.priceDesc": "Price: high to low", "shop.empty": "No products found.",
   "nav.shop": "Shop", "nav.services": "Services", "nav.towing": "Towing & Rescue", "nav.contact": "Contact us",
@@ -226,6 +229,9 @@ const en = {
 export type MsgKey = keyof typeof en;
 
 const ms: Record<MsgKey, string> = {
+  "sz.button": "Tukar saiz", "sz.title": "Tukar saiz pakaian", "sz.rules": "Pertukaran saiz sahaja, sebelum pesanan anda disahkan. Harga kekal sama. Tiada bayaran balik tunai atau kredit kedai.",
+  "sz.loading": "Memuatkan saiz…", "sz.empty": "Tiada saiz yang boleh ditukar pada pesanan ini. Sila hubungi kami melalui WhatsApp.", "sz.current": "(kini Saiz {s})", "sz.soldOut": " · Habis stok", "sz.cancel": "Batal", "sz.confirm": "Sahkan pertukaran saiz", "sz.saving": "Menyimpan…", "sz.success": "Saiz telah ditukar. Pasukan kami telah dimaklumkan.", "sz.error": "Tidak dapat menukar saiz. Sila cuba lagi.",
+  "sz.notFound": "Pesanan tidak ditemui.", "sz.locked": "Pesanan ini telah disahkan atau dihantar. Sila hubungi kami melalui WhatsApp untuk menukar saiz.", "sz.same": "Saiz tersebut sudah dipilih dalam pesanan anda.", "sz.duplicate": "Pesanan ini sudah mempunyai saiz tersebut untuk item ini. Sila hubungi kami melalui WhatsApp.", "sz.limit": "Anda boleh menukar saiz sehingga {n} kali bagi setiap pesanan. Sila hubungi kami melalui WhatsApp.", "sz.justSoldOut": "Maaf, saiz tersebut baru sahaja kehabisan stok. Sila pilih saiz lain.", "sz.notApparel": "Hanya saiz pakaian boleh ditukar.",
   "wb.title": "Terima Diskaun 5% Apabila Anda Mendaftar!", "wb.create": "Daftar akaun", "wb.code": "KOD", "wb.copy": "Salin", "wb.copied": "Kod promo {code} disalin", "wb.copyFallback": "Kod anda: {code}", "wb.imageAlt": "Selekoh laluan Mae Hong Son Loop", "wp.close": "Tutup", "wp.body": "Ahli menerima diskaun 5% untuk pesanan pertama. Log masuk dan gunakan {code} semasa pembayaran.",
   "shop.all": "Semua", "shop.results": "Hasil carian untuk “{q}”", "shop.sort": "Susun mengikut", "shop.featured": "Pilihan utama", "shop.priceAsc": "Harga: rendah ke tinggi", "shop.priceDesc": "Harga: tinggi ke rendah", "shop.empty": "Tiada produk ditemui.",
   "nav.shop": "Kedai", "nav.services": "Perkhidmatan", "nav.towing": "Tunda & Bantuan", "nav.contact": "Hubungi kami",
@@ -445,6 +451,9 @@ const ms: Record<MsgKey, string> = {
 };
 
 const th: Record<MsgKey, string> = {
+  "sz.button": "เปลี่ยนไซส์", "sz.title": "เปลี่ยนไซส์เสื้อผ้า", "sz.rules": "เปลี่ยนไซส์ได้เฉพาะก่อนคำสั่งซื้อได้รับการยืนยัน ราคาคงเดิม ไม่มีการคืนเงินสดหรือเครดิตร้านค้า",
+  "sz.loading": "กำลังโหลดไซส์…", "sz.empty": "ไม่สามารถเปลี่ยนไซส์ในคำสั่งซื้อนี้ได้ กรุณาติดต่อเราทาง WhatsApp", "sz.current": "(ไซส์ปัจจุบัน: {s})", "sz.soldOut": " · สินค้าหมด", "sz.cancel": "ยกเลิก", "sz.confirm": "ยืนยันการเปลี่ยนไซส์", "sz.saving": "กำลังบันทึก…", "sz.success": "เปลี่ยนไซส์เรียบร้อยแล้ว ทีมงานของเราได้รับแจ้งแล้ว", "sz.error": "ไม่สามารถเปลี่ยนไซส์ได้ กรุณาลองใหม่อีกครั้ง",
+  "sz.notFound": "ไม่พบคำสั่งซื้อ", "sz.locked": "คำสั่งซื้อนี้ได้รับการยืนยันหรือจัดส่งแล้ว กรุณาติดต่อเราทาง WhatsApp เพื่อเปลี่ยนไซส์", "sz.same": "คำสั่งซื้อของคุณเลือกไซส์นี้อยู่แล้ว", "sz.duplicate": "คำสั่งซื้อนี้มีสินค้ารายการนี้ในไซส์ดังกล่าวอยู่แล้ว กรุณาติดต่อเราทาง WhatsApp", "sz.limit": "คุณสามารถเปลี่ยนไซส์ได้สูงสุด {n} ครั้งต่อคำสั่งซื้อ กรุณาติดต่อเราทาง WhatsApp", "sz.justSoldOut": "ขออภัย ไซส์นี้เพิ่งหมด กรุณาเลือกไซส์อื่น", "sz.notApparel": "เปลี่ยนไซส์ได้เฉพาะสินค้าเสื้อผ้าเท่านั้น",
   "wb.title": "รับส่วนลด 5% เมื่อสมัครสมาชิก!", "wb.create": "สร้างบัญชี", "wb.code": "โค้ด", "wb.copy": "คัดลอก", "wb.copied": "คัดลอกโค้ดส่วนลด {code} แล้ว", "wb.copyFallback": "โค้ดของคุณ: {code}", "wb.imageAlt": "ทางโค้งบนเส้นทางแม่ฮ่องสอนลูป", "wp.close": "ปิด", "wp.body": "สมาชิกรับส่วนลด 5% สำหรับคำสั่งซื้อแรก เข้าสู่ระบบและใช้โค้ด {code} ในขั้นตอนชำระเงิน", 
   "shop.all": "ทั้งหมด", "shop.results": "ผลการค้นหาสำหรับ “{q}”", "shop.sort": "เรียงตาม", "shop.featured": "สินค้าแนะนำ", "shop.priceAsc": "ราคา: ต่ำไปสูง", "shop.priceDesc": "ราคา: สูงไปต่ำ", "shop.empty": "ไม่พบสินค้า", 
   "nav.shop": "ร้านค้า", "nav.services": "บริการ", "nav.towing": "รถยกและช่วยเหลือ", "nav.contact": "ติดต่อเรา",
