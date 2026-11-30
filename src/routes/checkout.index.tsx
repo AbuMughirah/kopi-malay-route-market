@@ -1,5 +1,5 @@
 import { useI18n } from "@/hooks/use-i18n";
-import { fill, promoError } from "@/lib/i18n/dictionary";
+import { checkoutError, fill, promoError } from "@/lib/i18n/dictionary";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
@@ -100,7 +100,7 @@ function Checkout() {
     onBlur: () => setTouched((prev) => ({ ...prev, [key]: true })),
     className: `${field} ${key === "country" ? "uppercase" : ""} scroll-mt-28 ${visibleError(key) ? "border-destructive ring-1 ring-destructive focus:ring-destructive" : ""}`,
   });
-  const errorPrompt = (key: CheckoutField) => visibleError(key) ? <p id={`checkout-${key}-error`} role="alert" className="text-sm text-destructive">{visibleError(key)}</p> : null;
+  const errorPrompt = (key: CheckoutField) => visibleError(key) ? <p id={`checkout-${key}-error`} role="alert" className="text-sm text-destructive">{checkoutError(lang, visibleError(key)!)}</p> : null;
   const currency = country === "Thailand" ? "thb" : "myr";
   const money = (value: number) => formatMoney(value, currency);
   const displayWeight = (value: { kg: number; complete: boolean }) => `${value.kg.toFixed(3)} kg${value.complete ? "" : ` ${t("ship.knownWeight")}`}`;
@@ -147,7 +147,7 @@ function Checkout() {
     setPendingPromo(null);
   }, [pendingPromo, user, items.length]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  useEffect(() => { if (cancelled) toast.warning("Payment was cancelled — your cart is still saved."); }, [cancelled]);
+  useEffect(() => { if (cancelled) toast.warning(t("ce.cancelled")); }, [cancelled]);
   useEffect(() => { const email = user?.email; if (email) setF((p) => (p.email ? p : { ...p, email })); }, [user]);
   useEffect(() => {
     if (!user) return;
@@ -184,7 +184,7 @@ function Checkout() {
       });
       return;
     }
-    if (unavailable) { toast.warning("Some items are unavailable for this destination."); return; }
+    if (unavailable) { toast.warning(t("ce.unavailable")); return; }
     if (ship == null) { toast.warning(t("ship.weightUnavailable")); return; }
     if (!receipt || compressing) return;
     setConfirming(true);
@@ -202,7 +202,7 @@ function Checkout() {
       try { sessionStorage.removeItem(DRAFT_KEY); } catch { /* ignore */ }
       await navigate({ to: "/order-success", search: { ref: res.ref, t: res.token } });
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Could not submit your order");
+      toast.error(err instanceof Error ? err.message : t("ce.submitFail"));
       setBusy(false);
     }
   };
