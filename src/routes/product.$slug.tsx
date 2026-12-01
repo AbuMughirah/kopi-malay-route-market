@@ -38,11 +38,19 @@ export const Route = createFileRoute("/product/$slug")({ staticData: { sitemap: 
       : [{ title: "Product unavailable — Kopi Malay" }, { name: "robots", content: "noindex" }],
   }),
   component: ProductPage,
-  notFoundComponent: () => (
-    <div className="p-16 text-center"><p className="mb-4">Product not found.</p><Link to="/shop" className="text-primary underline">Back to shop</Link></div>
-  ),
-  errorComponent: ({ error }) => <p className="p-8 text-sale">{error instanceof Error ? error.message : "Something went wrong"}</p>,
+  notFoundComponent: ProductNotFound,
+  errorComponent: ProductError,
 });
+
+function ProductNotFound() {
+  const { t } = useI18n();
+  return <div className="p-16 text-center"><p className="mb-4">{t("fallback.product")}</p><Link to="/shop" className="text-primary underline">{t("fallback.shop")}</Link></div>;
+}
+
+function ProductError() {
+  const { t } = useI18n();
+  return <p className="p-8 text-sale">{t("fallback.body")}</p>;
+}
 
 function ProductPage() {
   const { slug } = Route.useParams();

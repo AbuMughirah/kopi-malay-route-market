@@ -6,6 +6,36 @@ export const LANG_NAME: Record<Lang, string> = { en: "English", ms: "Bahasa Mela
 export const LANG_STORAGE_KEY = "km_lang";
 
 const en = {
+  "te.name": "Please enter your name.",
+  "te.phone": "Please enter your phone number.",
+  "te.phoneBad": "Please enter a valid phone number (6–15 digits).",
+  "te.plate": "Please enter the plate number.",
+  "te.model": "Please enter the motorcycle model.",
+  "te.vehicles": "Up to 30 motorcycles per request.",
+  "te.urgency": "Please choose the urgency.",
+  "te.transport": "Please choose how the rider travels.",
+  "te.pickupRegion": "Please select your breakdown region.",
+  "te.pickupTown": "Please select your town.",
+  "te.spot": "Describe the exact spot (landmark / KM marker).",
+  "te.maps": "Paste a Google Maps link (maps.app.goo.gl or google.com/maps).",
+  "te.destRegion": "Please select the destination region.",
+  "te.destTown": "Please select the destination town.",
+  "te.destination": "Please enter the destination address.",
+  "te.nationality": "Nationality is required for foreign riders.",
+  "te.passport": "Passport number is required for foreign riders.",
+  "te.photoType": "Photos must be JPG, PNG or WEBP.",
+  "te.photoSize": "Each photo must be under 5 MB.",
+  "te.invalid": "Please check this field and its length.",
+  "te.limited": "You have sent several requests recently. If this is an urgent roadside emergency, please call or WhatsApp us directly at {phone}.",
+  "tr.refError": "Enter your order number, e.g. KM-12345.",
+  "tr.emailError": "Enter the email you used at checkout.",
+  "fallback.notFound": "This road doesn't go anywhere.",
+  "fallback.home": "Go home",
+  "fallback.title": "This page didn't load",
+  "fallback.body": "Something went wrong. Try refreshing or head back home.",
+  "fallback.retry": "Try again",
+  "fallback.product": "Product not found.",
+  "fallback.shop": "Back to shop",
   "sz.button": "Change size", "sz.title": "Change apparel size", "sz.rules": "Size exchange only, before your order is verified. The price stays the same. No cash refund or store credit.",
   "sz.loading": "Loading sizes…", "sz.empty": "No sizes can be changed on this order. Please contact us on WhatsApp.", "sz.current": "(now Size {s})", "sz.soldOut": " · Sold out", "sz.cancel": "Cancel", "sz.confirm": "Confirm size change", "sz.saving": "Saving…", "sz.success": "Size changed. Our team has been notified.", "sz.error": "Could not change the size. Please try again.",
   "sz.notFound": "Order not found.", "sz.locked": "This order is already verified or shipped. Please contact us on WhatsApp to change the size.", "sz.same": "That is already the size on your order.", "sz.duplicate": "This order already has that size for this item. Please contact us on WhatsApp.", "sz.limit": "You can change sizes up to {n} times per order. Please contact us on WhatsApp.", "sz.justSoldOut": "Sorry, that size just sold out. Please pick another size.", "sz.notApparel": "Only apparel sizes can be changed.",
@@ -230,6 +260,36 @@ const en = {
 export type MsgKey = keyof typeof en;
 
 const ms: Record<MsgKey, string> = {
+  "te.name": "Sila masukkan nama anda.",
+  "te.phone": "Sila masukkan nombor telefon anda.",
+  "te.phoneBad": "Sila masukkan nombor telefon yang sah (6–15 digit).",
+  "te.plate": "Sila masukkan nombor plat motosikal.",
+  "te.model": "Sila masukkan model motosikal.",
+  "te.vehicles": "Maksimum 30 motosikal bagi setiap permohonan.",
+  "te.urgency": "Sila pilih tahap kecemasan.",
+  "te.transport": "Sila pilih cara pengangkutan penunggang.",
+  "te.pickupRegion": "Sila pilih wilayah lokasi kerosakan.",
+  "te.pickupTown": "Sila pilih bandar lokasi kerosakan.",
+  "te.spot": "Sila nyatakan lokasi tepat (mercu tanda / penanda kilometer).",
+  "te.maps": "Sila tampal pautan Google Maps (maps.app.goo.gl atau google.com/maps).",
+  "te.destRegion": "Sila pilih wilayah destinasi.",
+  "te.destTown": "Sila pilih bandar destinasi.",
+  "te.destination": "Sila masukkan alamat destinasi.",
+  "te.nationality": "Kewarganegaraan wajib diisi bagi penunggang asing.",
+  "te.passport": "Nombor pasport wajib diisi bagi penunggang asing.",
+  "te.photoType": "Gambar mestilah dalam format JPG, PNG atau WEBP.",
+  "te.photoSize": "Setiap gambar mestilah kurang daripada 5 MB.",
+  "te.invalid": "Sila semak ruangan ini dan panjang maklumat yang dimasukkan.",
+  "te.limited": "Anda telah menghantar beberapa permohonan baru-baru ini. Jika ini kecemasan di tepi jalan, sila telefon atau WhatsApp kami terus di {phone}.",
+  "tr.refError": "Sila masukkan nombor pesanan anda, contohnya KM-12345.",
+  "tr.emailError": "Sila masukkan e-mel yang digunakan semasa pembayaran.",
+  "fallback.notFound": "Halaman ini tidak ditemui.",
+  "fallback.home": "Ke halaman utama",
+  "fallback.title": "Halaman ini gagal dimuatkan",
+  "fallback.body": "Berlaku ralat. Sila muat semula atau kembali ke halaman utama.",
+  "fallback.retry": "Cuba lagi",
+  "fallback.product": "Produk tidak ditemui.",
+  "fallback.shop": "Kembali ke kedai",
   "sz.button": "Tukar saiz", "sz.title": "Tukar saiz pakaian", "sz.rules": "Pertukaran saiz sahaja, sebelum pesanan anda disahkan. Harga kekal sama. Tiada bayaran balik tunai atau kredit kedai.",
   "sz.loading": "Memuatkan saiz…", "sz.empty": "Tiada saiz yang boleh ditukar pada pesanan ini. Sila hubungi kami melalui WhatsApp.", "sz.current": "(kini Saiz {s})", "sz.soldOut": " · Habis stok", "sz.cancel": "Batal", "sz.confirm": "Sahkan pertukaran saiz", "sz.saving": "Menyimpan…", "sz.success": "Saiz telah ditukar. Pasukan kami telah dimaklumkan.", "sz.error": "Tidak dapat menukar saiz. Sila cuba lagi.",
   "sz.notFound": "Pesanan tidak ditemui.", "sz.locked": "Pesanan ini telah disahkan atau dihantar. Sila hubungi kami melalui WhatsApp untuk menukar saiz.", "sz.same": "Saiz tersebut sudah dipilih dalam pesanan anda.", "sz.duplicate": "Pesanan ini sudah mempunyai saiz tersebut untuk item ini. Sila hubungi kami melalui WhatsApp.", "sz.limit": "Anda boleh menukar saiz sehingga {n} kali bagi setiap pesanan. Sila hubungi kami melalui WhatsApp.", "sz.justSoldOut": "Maaf, saiz tersebut baru sahaja kehabisan stok. Sila pilih saiz lain.", "sz.notApparel": "Hanya saiz pakaian boleh ditukar.",
@@ -453,6 +513,36 @@ const ms: Record<MsgKey, string> = {
 };
 
 const th: Record<MsgKey, string> = {
+  "te.name": "กรุณากรอกชื่อของคุณ",
+  "te.phone": "กรุณากรอกหมายเลขโทรศัพท์",
+  "te.phoneBad": "กรุณากรอกหมายเลขโทรศัพท์ที่ถูกต้อง (6–15 หลัก)",
+  "te.plate": "กรุณากรอกหมายเลขทะเบียนรถจักรยานยนต์",
+  "te.model": "กรุณากรอกรุ่นรถจักรยานยนต์",
+  "te.vehicles": "แต่ละคำขอรองรับรถจักรยานยนต์สูงสุด 30 คัน",
+  "te.urgency": "กรุณาเลือกระดับความเร่งด่วน",
+  "te.transport": "กรุณาเลือกวิธีเดินทางของผู้ขับขี่",
+  "te.pickupRegion": "กรุณาเลือกภูมิภาคที่รถเสีย",
+  "te.pickupTown": "กรุณาเลือกเมืองที่รถเสีย",
+  "te.spot": "กรุณาระบุจุดที่แน่นอน (จุดสังเกต / หลักกิโลเมตร)",
+  "te.maps": "กรุณาวางลิงก์ Google Maps (maps.app.goo.gl หรือ google.com/maps)",
+  "te.destRegion": "กรุณาเลือกภูมิภาคปลายทาง",
+  "te.destTown": "กรุณาเลือกเมืองปลายทาง",
+  "te.destination": "กรุณากรอกที่อยู่ปลายทาง",
+  "te.nationality": "ผู้ขับขี่ชาวต่างชาติต้องระบุสัญชาติ",
+  "te.passport": "ผู้ขับขี่ชาวต่างชาติต้องระบุหมายเลขหนังสือเดินทาง",
+  "te.photoType": "รูปภาพต้องเป็นไฟล์ JPG, PNG หรือ WEBP",
+  "te.photoSize": "รูปภาพแต่ละไฟล์ต้องมีขนาดต่ำกว่า 5 MB",
+  "te.invalid": "กรุณาตรวจสอบข้อมูลและความยาวของข้อความในช่องนี้",
+  "te.limited": "คุณส่งคำขอหลายครั้งในช่วงที่ผ่านมา หากเป็นเหตุฉุกเฉินริมถนน กรุณาโทรหรือส่ง WhatsApp ถึงเราโดยตรงที่ {phone}",
+  "tr.refError": "กรุณากรอกหมายเลขคำสั่งซื้อ เช่น KM-12345",
+  "tr.emailError": "กรุณากรอกอีเมลที่ใช้ตอนชำระเงิน",
+  "fallback.notFound": "ไม่พบหน้านี้",
+  "fallback.home": "กลับหน้าหลัก",
+  "fallback.title": "ไม่สามารถโหลดหน้านี้ได้",
+  "fallback.body": "เกิดข้อผิดพลาด กรุณาโหลดหน้าใหม่หรือกลับหน้าหลัก",
+  "fallback.retry": "ลองอีกครั้ง",
+  "fallback.product": "ไม่พบสินค้า",
+  "fallback.shop": "กลับไปที่ร้านค้า",
   "sz.button": "เปลี่ยนไซส์", "sz.title": "เปลี่ยนไซส์เสื้อผ้า", "sz.rules": "เปลี่ยนไซส์ได้เฉพาะก่อนคำสั่งซื้อได้รับการยืนยัน ราคาคงเดิม ไม่มีการคืนเงินสดหรือเครดิตร้านค้า",
   "sz.loading": "กำลังโหลดไซส์…", "sz.empty": "ไม่สามารถเปลี่ยนไซส์ในคำสั่งซื้อนี้ได้ กรุณาติดต่อเราทาง WhatsApp", "sz.current": "(ไซส์ปัจจุบัน: {s})", "sz.soldOut": " · สินค้าหมด", "sz.cancel": "ยกเลิก", "sz.confirm": "ยืนยันการเปลี่ยนไซส์", "sz.saving": "กำลังบันทึก…", "sz.success": "เปลี่ยนไซส์เรียบร้อยแล้ว ทีมงานของเราได้รับแจ้งแล้ว", "sz.error": "ไม่สามารถเปลี่ยนไซส์ได้ กรุณาลองใหม่อีกครั้ง",
   "sz.notFound": "ไม่พบคำสั่งซื้อ", "sz.locked": "คำสั่งซื้อนี้ได้รับการยืนยันหรือจัดส่งแล้ว กรุณาติดต่อเราทาง WhatsApp เพื่อเปลี่ยนไซส์", "sz.same": "คำสั่งซื้อของคุณเลือกไซส์นี้อยู่แล้ว", "sz.duplicate": "คำสั่งซื้อนี้มีสินค้ารายการนี้ในไซส์ดังกล่าวอยู่แล้ว กรุณาติดต่อเราทาง WhatsApp", "sz.limit": "คุณสามารถเปลี่ยนไซส์ได้สูงสุด {n} ครั้งต่อคำสั่งซื้อ กรุณาติดต่อเราทาง WhatsApp", "sz.justSoldOut": "ขออภัย ไซส์นี้เพิ่งหมด กรุณาเลือกไซส์อื่น", "sz.notApparel": "เปลี่ยนไซส์ได้เฉพาะสินค้าเสื้อผ้าเท่านั้น",
@@ -698,3 +788,15 @@ export const promoError = (lang: Lang, msg: string) => {
 const CHECKOUT_ERR = new Map<string, MsgKey>((["ce.name","ce.nameLong","ce.phone","ce.phoneLong","ce.phoneBad","ce.email","ce.emailBad","ce.address","ce.city","ce.postcode","ce.state","ce.country","ce.myState","ce.receipt","ce.receiptType","ce.receiptSize","ce.receiptEmpty"] as MsgKey[]).map((k) => [en[k], k]));
 /** Maps an English checkout validation message to the chosen language; unknown messages pass through. */
 export const checkoutError = (lang: Lang, msg: string) => { const k = CHECKOUT_ERR.get(msg); return k ? translate(lang, k) : msg; };
+
+const TOWING_ERROR_KEYS = ["te.name", "te.phone", "te.phoneBad", "te.plate", "te.model", "te.vehicles", "te.urgency", "te.transport", "te.pickupRegion", "te.pickupTown", "te.spot", "te.maps", "te.destRegion", "te.destTown", "te.destination", "te.nationality", "te.passport", "te.photoType", "te.photoSize"] as const;
+const TOWING_ERR = new Map<string, MsgKey>(TOWING_ERROR_KEYS.map((key) => [en[key], key]));
+/** Presentation-only mapping; validation and rescue routing remain locale-agnostic. */
+export const towingError = (lang: Lang, message: string) => translate(lang, TOWING_ERR.get(message) ?? "te.invalid");
+export const trackingError = (lang: Lang, message: string) => {
+  if (message === en["tr.refError"]) return translate(lang, "tr.refError");
+  if (message === en["tr.emailError"]) return translate(lang, "tr.emailError");
+  if (message === en["tr.limited"]) return translate(lang, "tr.limited");
+  if (message === en["tr.error"]) return translate(lang, "tr.error");
+  return translate(lang, "tr.checkDetails");
+};

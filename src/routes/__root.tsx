@@ -9,7 +9,7 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useContext, useEffect, type ReactNode } from "react";
 import { TrafficTracker } from "@/components/traffic-tracker";
 
 import appCss from "../styles.css?url";
@@ -19,21 +19,35 @@ import { CartProvider } from "@/hooks/use-cart";
 import { MarqueeBanner, SiteHeader } from "@/components/site-header";
 import { WishlistProvider } from "@/hooks/use-wishlist";
 import { CartDrawer } from "@/components/cart-drawer";
-import { I18nProvider } from "@/hooks/use-i18n";
+import { Button } from "@/components/ui/button";
+import { I18nProvider, useI18n } from "@/hooks/use-i18n";
+import { I18nContext } from "@/hooks/i18n-context";
 
 function NotFoundComponent() {
+  const i18n = useContext(I18nContext);
+  return i18n ? <NotFoundContent /> : <I18nProvider><NotFoundContent /></I18nProvider>;
+}
+
+function NotFoundContent() {
+  const { t } = useI18n();
   return (
     <div className="flex min-h-[60vh] items-center justify-center px-4">
       <div className="max-w-md text-center">
         <h1 className="font-display text-7xl font-bold">404</h1>
-        <p className="mt-2 text-muted-foreground">This road doesn't go anywhere.</p>
-        <Link to="/" className="mt-6 inline-block rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">Go home</Link>
+        <p className="mt-2 text-muted-foreground">{t("fallback.notFound")}</p>
+        <Link to="/" className="mt-6 inline-block rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">{t("fallback.home")}</Link>
       </div>
     </div>
   );
 }
 
-function ErrorComponent({ error, reset }: ErrorComponentProps) {
+function ErrorComponent(props: ErrorComponentProps) {
+  const i18n = useContext(I18nContext);
+  return i18n ? <ErrorContent {...props} /> : <I18nProvider><ErrorContent {...props} /></I18nProvider>;
+}
+
+function ErrorContent({ error, reset }: ErrorComponentProps) {
+  const { t } = useI18n();
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -42,11 +56,11 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   return (
     <div className="flex min-h-screen items-center justify-center px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold">This page didn't load</h1>
-        <p className="mt-2 text-sm text-muted-foreground">Something went wrong. Try refreshing or head back home.</p>
+        <h1 className="text-xl font-semibold">{t("fallback.title")}</h1>
+        <p className="mt-2 text-sm text-muted-foreground">{t("fallback.body")}</p>
         <div className="mt-6 flex justify-center gap-2">
-          <button onClick={() => { router.invalidate(); reset(); }} className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">Try again</button>
-          <a href="/" className="rounded-md border px-4 py-2 text-sm font-medium">Go home</a>
+          <Button onClick={() => { router.invalidate(); reset(); }}>{t("fallback.retry")}</Button>
+          <Button variant="outline" asChild><a href="/">{t("fallback.home")}</a></Button>
         </div>
       </div>
     </div>

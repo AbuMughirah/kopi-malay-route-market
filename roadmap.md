@@ -1,7 +1,8 @@
 # Major update (Nov 9)
+- [x] Translate towing validation/photo/limit notices, tracking validation, product unavailable messages and root 404/error screens into Malay and Thai; preserve validation, identifiers and server behavior.
 - [x] Translate welcome banner/popup, copy notifications and shop sorting/search states into Malay and Thai; preserve promo and sorting logic.
 - [x] Translate customer size-change dialog, stock notices and feedback into Malay and Thai; preserve size-change rules and product/size identifiers.
-- [ ] Remaining localization: checkout placeholders/errors and photo-viewer accessibility labels (deferred to protect credit reserve).
+- [ ] Remaining localization: checkout placeholders/server-submit errors and photo-viewer accessibility labels (deferred to protect credit reserve).
 - [x] Translate remaining checkout shipping breakdown, weight notices, sticker bundle summary and product shipping explanations; preserved pricing logic. 42 existing tests passed; Malay/Thai mobile product-to-checkout flow and language persistence verified without submitting an order.
 - [x] Order tracking: expandable profile order cards, courier card (J&T Malaysia / Flash Thailand) with copy + track link on profile, private status page and new Track Order page (order no. + email, limited wrong guesses); "Your order has shipped" email on ship and on tracking corrections. 264 tests; phone layout checked with a pending order only (no shipped orders exist), shipped email not sent live.
 - [x] Orders tab: Income-style date pills and filters, phone order cards, and fixed the phone zoom-out/off-screen popup (hidden upload box was widening the page to 1009px; now stays 390px). Income: Bangkok time-of-day filter plus Sales trends charts (summary, by item, by category; hours/days/weeks/months/years). 251 tests; phone and desktop checked with existing refund data only, since no confirmed sales exist yet.

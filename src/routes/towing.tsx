@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useI18n } from "@/hooks/use-i18n";
-import { fill } from "@/lib/i18n/dictionary";
+import { fill, towingError } from "@/lib/i18n/dictionary";
 import { compressImage } from "@/lib/image-compress";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
@@ -39,7 +39,7 @@ const field = "w-full rounded-md border bg-card px-3 py-2.5 focus:outline-none f
 
 function TowingPage() {
   const submit = useServerFn(submitTowingRequest);
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [form, setForm] = useState<Form>(EMPTY);
   const [coords, setCoords] = useState<{ lat: number; lng: number } | null>(null);
   const [photos, setPhotos] = useState<{ file: File; url: string }[]>([]);
@@ -79,10 +79,10 @@ function TowingPage() {
     const next: { file: File; url: string }[] = [];
     for (const f of files.slice(0, Math.max(0, room))) {
       const e = photoError({ type: f.type, size: 0 });
-      if (e) { toast.error(`${f.name}: ${e}`); continue; }
+      if (e) { toast.error(`${f.name}: ${towingError(lang, e)}`); continue; }
       const c = await compressImage(f);
       const e2 = photoError(c);
-      if (e2) { toast.error(`${f.name}: ${e2}`); continue; }
+      if (e2) { toast.error(`${f.name}: ${towingError(lang, e2)}`); continue; }
       next.push({ file: c, url: URL.createObjectURL(c) });
     }
     setPhotos((p) => [...p, ...next]);
@@ -117,8 +117,8 @@ function TowingPage() {
       if (r.rateLimited) { setLimited(r.message); return; }
       setDone({ ref: r.reference, photoNote: r.photosSaved < r.photosSent ? t("tw.photoNote") : undefined });
       window.scrollTo({ top: 0 });
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : fill(t("tw.sendFail"), { phone: RESCUE_PHONE }));
+    } catch {
+      toast.error(fill(t("tw.sendFail"), { phone: RESCUE_PHONE }));
     } finally { setBusy(false); }
   };
 
@@ -132,7 +132,7 @@ function TowingPage() {
     </div>
   );
 
-  const err = (k: string) => errors[k] && <p className="text-sm text-destructive">{errors[k]}</p>;
+  const err = (k: string) => errors[k] && <p className="text-sm text-destructive">{towingError(lang, errors[k])}</p>;
   const inv = (k: string) => (errors[k] ? "border-destructive" : "");
   const Label = ({ k, children }: { k: string; children: React.ReactNode }) => <label htmlFor={`tow-${k}`} className="text-sm font-medium">{children}</label>;
   const text = (k: Exclude<keyof Form, "extra_vehicles">, label: string, ph: string, type = "text") => (
@@ -174,7 +174,7 @@ function TowingPage() {
     <div className="mx-auto max-w-3xl px-4 py-10">
       <h1 className="font-display text-3xl font-bold uppercase md:text-4xl">{t("tw.title")}</h1>
       <p className="mt-2 text-muted-foreground">{t("tw.intro")} <a href={wa} aria-label={`WhatsApp ${RESCUE_PHONE}`} className="whitespace-nowrap underline"><svg viewBox="0 0 24 24" className="mr-1 inline h-[1.1em] w-[1.1em] align-[-0.15em]" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.5-.7-2.2-1.4-.6-.5-1-1.2-1.2-1.6-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.3-.6-.4z" /></svg>{RESCUE_PHONE}</a></p>
-      {limited && <div role="alert" className="mt-4 rounded-md border-2 border-foreground p-4 text-sm font-medium">{limited} <a href={wa} className="underline">{t("tw.openWa")}</a> · <a href={`tel:${RESCUE_PHONE.replace(/\s/g, "")}`} className="underline">{t("tw.call")}</a></div>}
+      {limited && <div role="alert" className="mt-4 rounded-md border-2 border-foreground p-4 text-sm font-medium">{fill(t("te.limited"), { phone: RESCUE_PHONE })} <a href={wa} className="underline">{t("tw.openWa")}</a> · <a href={`tel:${RESCUE_PHONE.replace(/\s/g, "")}`} className="underline">{t("tw.call")}</a></div>}
       <form noValidate onSubmit={onSubmit} className="mt-6 space-y-8">
         <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
           <label>Website<input tabIndex={-1} autoComplete="off" value={hp} onChange={(e) => setHp(e.target.value)} name="website_hp" /></label>
@@ -215,7 +215,7 @@ function TowingPage() {
                       <label htmlFor={`tow-${id}`} className="text-sm font-medium">{k === "plate_number" ? t("tw.plate") : t("tw.model")} *</label>
                       <input id={`tow-${id}`} value={m[k]} autoCapitalize="characters" placeholder={k === "plate_number" ? "WXY 1234" : "HONDA CB500X"}
                         onChange={(e) => setExtra(i, k, e.target.value)} aria-invalid={!!errors[id]} className={`${field} ${errors[id] ? "border-destructive" : ""}`} />
-                      {errors[id] && <p className="text-sm text-destructive">{errors[id]}</p>}
+                      {errors[id] && <p className="text-sm text-destructive">{towingError(lang, errors[id])}</p>}
                     </div>
                   );
                 })}
