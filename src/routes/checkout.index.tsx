@@ -1,5 +1,5 @@
 import { useI18n } from "@/hooks/use-i18n";
-import { checkoutError, fill, promoError } from "@/lib/i18n/dictionary";
+import { checkoutError, fill, promoError, submitOrderError } from "@/lib/i18n/dictionary";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
@@ -202,7 +202,7 @@ function Checkout() {
       try { sessionStorage.removeItem(DRAFT_KEY); } catch { /* ignore */ }
       await navigate({ to: "/order-success", search: { ref: res.ref, t: res.token } });
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : t("ce.submitFail"));
+      toast.error(err instanceof Error ? submitOrderError(lang, err.message) : t("ce.submitFail"));
       setBusy(false);
     }
   };
@@ -225,9 +225,9 @@ function Checkout() {
           <section className="space-y-3">
             <h2 className="font-display text-lg font-semibold uppercase">{t("co.contact")}</h2>
             <div className="space-y-1.5"><label htmlFor="checkout-email" className="text-sm font-medium">{t("co.email")} *</label>
-              <input {...inputProps("email")} type="email" autoComplete="email" maxLength={255} placeholder="Email" value={f.email} onChange={set("email")} />{errorPrompt("email")}</div>
+              <input {...inputProps("email")} type="email" autoComplete="email" maxLength={255} placeholder={t("ph.email")} value={f.email} onChange={set("email")} />{errorPrompt("email")}</div>
             <div className="space-y-1.5"><label htmlFor="checkout-phone" className="text-sm font-medium">{t("co.phone")} *</label>
-              <input {...inputProps("phone")} type="tel" autoComplete="tel" maxLength={30} placeholder="Phone (e.g. 012-345 6789)" value={f.phone} onChange={set("phone")} />{errorPrompt("phone")}</div>
+              <input {...inputProps("phone")} type="tel" autoComplete="tel" maxLength={30} placeholder={country === "Thailand" ? t("ph.phoneTH") : t("ph.phoneMY")} value={f.phone} onChange={set("phone")} />{errorPrompt("phone")}</div>
             {!user && <p className="text-sm text-muted-foreground">{t("co.haveAccount")} <Link to="/auth" className="text-primary underline">{t("co.logIn")}</Link> {t("co.toSaveCart")}</p>}
           </section>
           <section className="space-y-3">
@@ -241,14 +241,14 @@ function Checkout() {
             <div className="space-y-1.5"><label htmlFor="checkout-name" className="text-sm font-medium">{t("co.fullName")} *</label>
               <input {...inputProps("name")} autoComplete="name" maxLength={120} placeholder="AHMAD BIN ALI" value={f.name} onChange={set("name")} />{errorPrompt("name")}</div>
             <div className="space-y-1.5"><label htmlFor="checkout-address" className="text-sm font-medium">{t("co.street")} *</label>
-              <input {...inputProps("address")} autoComplete="street-address" maxLength={300} placeholder="ADDRESS" value={f.address} onChange={set("address")} />{errorPrompt("address")}</div>
+              <input {...inputProps("address")} autoComplete="street-address" maxLength={300} placeholder={t("ph.address")} value={f.address} onChange={set("address")} />{errorPrompt("address")}</div>
             <div className="grid gap-3 sm:grid-cols-3">
               <div className="space-y-1.5"><label htmlFor="checkout-city" className="text-sm font-medium">{t("co.city")} *</label>
-                <input {...inputProps("city")} autoComplete="address-level2" maxLength={100} placeholder="CITY" value={f.city} onChange={set("city")} />{errorPrompt("city")}</div>
+                <input {...inputProps("city")} autoComplete="address-level2" maxLength={100} placeholder={t("ph.city")} value={f.city} onChange={set("city")} />{errorPrompt("city")}</div>
               <div className="space-y-1.5"><label htmlFor="checkout-state" className="text-sm font-medium">{country === "Malaysia" ? t("co.state") : t("co.province")} *</label>
-                {(() => { const { onBlur, ...props } = inputProps("state"); return <PlacePicker uppercase {...props} onBlur={onBlur} aria-label={country === "Malaysia" ? "State" : "Province"} placeholder={country === "Malaysia" ? "Type to search state" : "Type to search province"} value={f.state} options={country === "Malaysia" ? MY_STATES : TH_PROVINCES} onValueChange={(v) => setF((prev) => ({ ...prev, state: v }))} />; })()}{errorPrompt("state")}</div>
+                {(() => { const { onBlur, ...props } = inputProps("state"); return <PlacePicker uppercase {...props} onBlur={onBlur} aria-label={country === "Malaysia" ? "State" : "Province"} placeholder={country === "Malaysia" ? t("ph.state") : t("ph.province")} value={f.state} options={country === "Malaysia" ? MY_STATES : TH_PROVINCES} onValueChange={(v) => setF((prev) => ({ ...prev, state: v }))} />; })()}{errorPrompt("state")}</div>
               <div className="space-y-1.5"><label htmlFor="checkout-postcode" className="text-sm font-medium">{t("co.postcode")} *</label>
-                <input {...inputProps("postcode")} autoComplete="postal-code" maxLength={5} placeholder="POSTCODE" inputMode="numeric" value={f.postcode} onChange={set("postcode")} />{errorPrompt("postcode")}</div>
+                <input {...inputProps("postcode")} autoComplete="postal-code" maxLength={5} placeholder={t("ph.postcode")} inputMode="numeric" value={f.postcode} onChange={set("postcode")} />{errorPrompt("postcode")}</div>
             </div>
           </section>
           <section className="space-y-4 rounded-lg border bg-card p-5">
@@ -375,7 +375,7 @@ function Checkout() {
           {bundle.discount + discount > 0 && <div className="flex justify-between text-sm text-primary"><span>{t("co.discounts")}</span><span>- {money(bundle.discount + discount)}</span></div>}
           <div className="flex justify-between border-t pt-2 font-display text-lg font-bold"><span>{t("co.total")}</span><span>{money(payable)}</span></div>
           <p className="text-sm text-muted-foreground">{t("co.shipTo")}: {f.name}, {f.city}, {f.state}, {country}</p>
-          {receiptPreview ? <img src={receiptPreview} alt="Your payment receipt" className="mx-auto max-h-60 rounded border object-contain" /> : receipt && <p className="text-sm">Receipt: {receipt.name}</p>}
+          {receiptPreview ? <img src={receiptPreview} alt={t("ph.receiptAlt")} className="mx-auto max-h-60 rounded border object-contain" /> : receipt && <p className="text-sm">{fill(t("ph.receiptFile"), { file: receipt.name })}</p>}
           <AlertDialogFooter>
             <AlertDialogCancel>{t("co.goBack")}</AlertDialogCancel>
             <AlertDialogAction onClick={() => void placeOrder()}>{t("co.yesSubmit")}</AlertDialogAction>

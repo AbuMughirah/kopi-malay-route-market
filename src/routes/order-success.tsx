@@ -78,7 +78,7 @@ function OrderSuccess() {
           <div className="flex justify-between"><dt>{t("co.subtotal")}{order.sale_discount > 0 ? t("co.regular") : ""}</dt><dd>{money(order.subtotal + order.sale_discount)}</dd></div>
           {order.sale_discount > 0 && <div className="flex justify-between text-primary"><dt>{t("co.sale")}</dt><dd>- {money(order.sale_discount)}</dd></div>}
           {order.sticker_bundle_discount > 0 && <div className="flex justify-between text-primary"><dt>{t("os.bundle")}</dt><dd>- {money(order.sticker_bundle_discount)}</dd></div>}
-          {order.discount_amount > 0 && <div className="flex justify-between text-primary"><dt>Promo {order.promo_code}</dt><dd>- {money(order.discount_amount)}</dd></div>}
+          {order.discount_amount > 0 && <div className="flex justify-between text-primary"><dt>{fill(t("os.promoRow"), { code: order.promo_code ?? "" })}</dt><dd>- {money(order.discount_amount)}</dd></div>}
           <div className="flex justify-between"><dt>{t("co.shipping")}</dt><dd>{order.shipping_fee === 0 ? t("co.free") : money(order.shipping_fee)}</dd></div>
           <div className="flex justify-between font-display text-lg font-bold"><dt>{t("os.totalPayable")}</dt><dd>{money(order.total_amount)}</dd></div>
         </dl>

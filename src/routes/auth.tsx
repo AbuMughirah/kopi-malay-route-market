@@ -1,5 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useI18n } from "@/hooks/use-i18n";
+import { authError } from "@/lib/i18n/dictionary";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -34,7 +35,7 @@ function AuthPage() {
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const navigate = useNavigate();
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   // Returning from Google sign-in lands here; send members on to their profile once the session exists.
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => { if (data.session) navigate({ to: "/profile", replace: true }); });
@@ -55,13 +56,13 @@ function AuthPage() {
     if (mode === "login") {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       setBusy(false);
-      if (error) { toast.error(error.message); return; }
+      if (error) { toast.error(authError(lang, error.message)); return; }
       toast.success(t("au.welcomeBack"));
       navigate({ to: "/profile" });
     } else {
       const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin } });
       setBusy(false);
-      if (error) { toast.error(error.message); return; }
+      if (error) { toast.error(authError(lang, error.message)); return; }
       if (data.session) { toast.success(t("au.created")); navigate({ to: "/profile" }); }
       else toast.success(t("au.confirm"));
     }
