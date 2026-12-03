@@ -1,5 +1,5 @@
 import { useI18n } from "@/hooks/use-i18n";
-import { catName, fill } from "@/lib/i18n/dictionary";
+import { catName, fill, sectionName } from "@/lib/i18n/dictionary";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { categoriesQuery, productsQuery } from "@/lib/queries";
@@ -63,7 +63,7 @@ export function ShopView({ category, search }: { category?: string; search: Shop
       ) : (
         (sections ?? [{ title: "", items: list }]).map((sec) => (
           <section key={sec.title || "all"} className="mt-8">
-            {sec.title && <h2 className="border-b pb-2 font-display text-xl font-bold uppercase md:text-2xl">{sec.title}</h2>}
+            {sec.title && <h2 className="border-b pb-2 font-display text-xl font-bold uppercase md:text-2xl">{sectionName(lang, sec.title)}</h2>}
             <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 lg:grid-cols-4">
               {sec.items.map((p) => <ProductCard key={p.id} p={p} />)}
             </div>

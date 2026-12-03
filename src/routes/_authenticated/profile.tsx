@@ -4,7 +4,7 @@ import { fill } from "@/lib/i18n/dictionary";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { customerStatus } from "@/lib/order-flow";
+import { contactLabel, customerStatusLabel } from "@/lib/i18n/dictionary";
 import { formatMoney, MY_STATES, TH_PROVINCES } from "@/lib/shop";
 import { PlacePicker } from "@/components/PlacePicker";
 import { capitalizeFormDetails, capitalizeFormValue } from "@/lib/form-capitals";
@@ -40,7 +40,7 @@ function ProfilePage() {
   const [busy, setBusy] = useState(false);
   const [orders, setOrders] = useState<MyOrder[]>([]);
   const [shown, setShown] = useState(ORDERS_PAGE);
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
 
   const reload = () => {
     supabase.from("orders").select(ORDER_COLUMNS).order("created_at", { ascending: false }).limit(200)
@@ -86,7 +86,7 @@ function ProfilePage() {
             <div className="space-y-1.5">
               <label htmlFor="pf-preferred_contact" className="text-sm font-medium">{t("pf.prefContact")}</label>
               <select id="pf-preferred_contact" value={p.preferred_contact} onChange={set("preferred_contact")} className={`${field} uppercase`}>
-                {CONTACT_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+                {CONTACT_OPTIONS.map((o) => <option key={o.value} value={o.value}>{contactLabel(lang, o.value, o.label)}</option>)}
               </select>
             </div>
             {input("contact_handle", t("pf.handle"), t("pf.handlePh"))}
@@ -173,7 +173,7 @@ function toMyOrder(o: Record<string, unknown>): MyOrder {
 const firstTrackable = (orders: MyOrder[]) => orders.find((o) => trackingStage(o.status) === "shipped" && o.tracking_number)?.id;
 
 function OrderCard({ o, open, onChanged }: { o: MyOrder; open: boolean; onChanged: () => void }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const money = (v: number) => formatMoney(v, o.currency);
   const count = o.items.reduce((s, i) => s + i.quantity, 0);
   const a = o.address;
@@ -187,7 +187,7 @@ function OrderCard({ o, open, onChanged }: { o: MyOrder; open: boolean; onChange
         </span>
         <span className="flex flex-wrap items-center gap-2">
           {inTransit && <span className="rounded-full border border-foreground px-2 py-0.5 text-[11px] font-semibold uppercase">{t("pf.trackingReady")}</span>}
-          <span className={`rounded-full px-3 py-0.5 text-xs font-semibold ${o.status === "refunded" ? "border border-foreground" : "bg-accent text-accent-foreground"}`}>{customerStatus(o.status)}</span>
+          <span className={`rounded-full px-3 py-0.5 text-xs font-semibold ${o.status === "refunded" ? "border border-foreground" : "bg-accent text-accent-foreground"}`}>{customerStatusLabel(lang, o.status)}</span>
           <span className="font-semibold tabular-nums">{money(o.total_amount)}</span>
           <span aria-hidden className="text-lg leading-none transition-transform group-open:rotate-45">+</span>
         </span>

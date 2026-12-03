@@ -21,7 +21,7 @@ export function OrderTracking({ status, country, currency, tracking_number, comp
     return hint ? (
       <div className={`flex gap-3 rounded-lg border border-dashed ${compact ? "p-3" : "p-4"} text-sm`}>
         <Truck className="mt-0.5 size-5 shrink-0" aria-hidden />
-        <p>{hint}</p>
+        <p>{t("tr.hintEmail")}</p>
       </div>
     ) : null;
   }

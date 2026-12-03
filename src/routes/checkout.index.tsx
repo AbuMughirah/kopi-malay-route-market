@@ -132,7 +132,7 @@ function Checkout() {
     try {
       const r = await checkPromo({ data: { code: code.trim(), country, email: f.email || undefined, phone: f.phone || undefined, items: items.map((i) => ({ productId: i.productId, quantity: i.quantity })) } });
       if (r.ok) setPromo({ code: r.code, discount: r.discount, label: r.label });
-      else { setPromo(null); setPromoErr(r.error); toast.error(`Promo code not applied: ${r.error}`); }
+      else { setPromo(null); setPromoErr(r.error); toast.error(fill(t("pe.toast"), { reason: promoError(lang, r.error) })); }
     } catch { setPromo(null); setPromoErr("Could not check this code. Please try again."); }
     setPromoBusy(false);
   };

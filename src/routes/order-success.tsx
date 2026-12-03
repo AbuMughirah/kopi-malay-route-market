@@ -10,7 +10,7 @@ import { getOrderByReference } from "@/lib/checkout.functions";
 import { formatMoney } from "@/lib/shop";
 import { buildOrderWhatsAppUrl } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
-import { customerStatus } from "@/lib/order-flow";
+import { customerStatusLabel } from "@/lib/i18n/dictionary";
 import { OrderTracking } from "@/components/order-tracking";
 
 export const Route = createFileRoute("/order-success")({ staticData: { sitemap: false },
@@ -35,7 +35,7 @@ export const Route = createFileRoute("/order-success")({ staticData: { sitemap: 
 function OrderSuccess() {
   const { ref = "", t: token = "" } = Route.useSearch();
   const { clear } = useCart();
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const { data: order, isLoading } = useQuery({
     queryKey: ["order-ref", ref, token],
     queryFn: () => getOrderByReference({ data: { ref, token } }),
@@ -58,7 +58,7 @@ function OrderSuccess() {
         <p className="text-sm text-muted-foreground">{t("os.ref")}</p>
         <h1 className="font-display text-4xl font-bold">{order.order_number}</h1>
         <span className={`mt-3 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold ${order.status === "refunded" ? "border border-foreground bg-background text-foreground" : "bg-accent text-accent-foreground"}`}>
-          <Clock className="size-4" /> {customerStatus(order.status)}
+          <Clock className="size-4" /> {customerStatusLabel(lang, order.status)}
         </span>
         <p className="mt-3 text-sm text-muted-foreground">{fill(t("os.emailed"), { email: order.email ?? "" })}</p>
       </div>
