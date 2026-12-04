@@ -29,7 +29,7 @@ export const lookupOrder = createServerFn({ method: "POST" })
     if (lookupBlocked({ client: clientHash ? byClient.count ?? 0 : null, email: byEmail.count ?? 0, order: byOrder.count ?? 0 })) return { ok: false, message: LOOKUP_LIMITED };
 
     const { data: o } = await supabaseAdmin.from("orders")
-      .select("id,order_number,guest_email,access_token,shipping_address")
+      .select("id,order_number,guest_email,currency,access_token,shipping_address")
       .eq("order_number", data.ref).maybeSingle();
     const matched = !!o && emailMatches(o.guest_email, data.email);
     const recentSends = matched ? (await attempts(true).eq("order_number", data.ref)).count ?? 0 : 0;
@@ -38,11 +38,14 @@ export const lookupOrder = createServerFn({ method: "POST" })
     if (o && o.guest_email && shouldSendTrackingLink({ matched, hasToken: !!o.access_token, recentSends })) {
       try {
         const { sendTemplateEmail } = await import("./email-templates/send-email");
-        const addr = (o.shipping_address ?? {}) as { name?: string; full_name?: string };
+        const addr = (o.shipping_address ?? {}) as { name?: string; full_name?: string; language?: string };
+        const { resolveEmailLang } = await import("./email-i18n");
+        // The language the customer is browsing /track in wins; otherwise the order's saved checkout language.
+        const lang = resolveEmailLang(data.language ?? addr.language, o.currency);
         const link = `https://kopimalay.com/order-success?ref=${encodeURIComponent(o.order_number)}&t=${o.access_token}`;
         // Recipient is always the order's saved checkout email, never the request input.
         await sendTemplateEmail("order-tracking-link", o.guest_email.trim(), {
-          templateData: { name: addr.name ?? addr.full_name ?? "", orderNumber: o.order_number, link },
+          templateData: { name: addr.name ?? addr.full_name ?? "", orderNumber: o.order_number, link, lang },
           idempotencyKey: `order-tracking-link-${o.id}-${recentSends}-${Math.floor(Date.now() / LOOKUP_LIMITS.windowMs)}`,
         });
       } catch (e) {

@@ -15,6 +15,7 @@ export function normalizeOrderRef(input: string): string {
 export const OrderLookupSchema = z.object({
   ref: z.string().trim().max(20).transform(normalizeOrderRef).pipe(z.string().regex(/^KM-\d{5}$/, "Enter your order number, e.g. KM-12345.")),
   email: z.string().trim().toLowerCase().email("Enter the email you used at checkout.").max(254),
+  language: z.enum(["en", "ms", "th"]).optional(),
 });
 
 /** Failed attempts in the last hour; any limit reached blocks the lookup before the order is read. */

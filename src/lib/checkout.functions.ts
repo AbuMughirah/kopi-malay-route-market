@@ -12,6 +12,7 @@ import { promoSnapshot, type PromoSnapshot, buildReceiptSnapshot, receiptUnitThb
 const CheckoutInput = CheckoutDetails.extend({
   ref: z.string().regex(ORDER_REF_RE).optional(),
   promoCode: z.string().trim().max(40).optional(),
+  language: z.enum(["en", "ms", "th"]).optional(),
   items: z.array(z.object({
     productId: z.string().uuid(),
     variant: z.string().max(20),
@@ -199,7 +200,7 @@ export const submitManualOrder = createServerFn({ method: "POST" })
       const ref = attempt === 0 && data.ref && ORDER_REF_RE.test(data.ref) ? data.ref : makeOrderRef();
       const { data: o, error: oErr } = await supabaseAdmin.from("orders").insert({
         order_number: ref, user_id: userId, guest_email: data.email, currency,
-        shipping_address: { name: data.name, phone: data.phone, address: data.address, city: data.city, state: data.state, postcode: data.postcode, country: data.country },
+        shipping_address: { name: data.name, phone: data.phone, address: data.address, city: data.city, state: data.state, postcode: data.postcode, country: data.country, language: data.language ?? "en" },
         subtotal, shipping_fee: ship, total_amount: total, promo_code: promoCode, discount_amount: discount,
         promo_snapshot: savedPromo,
         pos_receipt_snapshot: buildReceiptSnapshot(currency, lines, receiptPromoThb),
@@ -267,7 +268,7 @@ export const submitManualOrder = createServerFn({ method: "POST" })
         const { sendTemplateEmail } = await import("./email-templates/send-email");
         const link = `https://kopimalay.com/order-success?ref=${encodeURIComponent(order.order_number)}&t=${token}`;
         await sendTemplateEmail("order-received", data.email, {
-          templateData: { name: data.name, orderNumber: order.order_number, total: formatMoney(total, currency), link },
+          templateData: { name: data.name, orderNumber: order.order_number, total: formatMoney(total, currency), link, lang: data.language ?? "en" },
           idempotencyKey: `order-received-${order.id}`,
         });
       } catch (e) {

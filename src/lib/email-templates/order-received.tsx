@@ -1,23 +1,24 @@
 import * as React from "react";
 import { Body, Button, Container, Head, Heading, Html, Preview, Text } from "@react-email/components";
 import type { TemplateEntry } from "./registry";
+import { EMAIL_FONT, et, greeting, resolveEmailLang } from "../email-i18n";
 
-interface Props { name?: string; orderNumber?: string; total?: string; link?: string }
+interface Props { name?: string; orderNumber?: string; total?: string; link?: string; lang?: string }
 
-function OrderReceived({ name, orderNumber, total, link }: Props) {
+function OrderReceived({ name, orderNumber, total, link, lang }: Props) {
   return (
-    <Html lang="en" dir="ltr">
+    <Html lang={resolveEmailLang(lang)} dir="ltr">
       <Head />
-      <Preview>{`We received order ${orderNumber ?? ""} — track its status anytime`}</Preview>
+      <Preview>{et(lang, "rPrev", { n: orderNumber })}</Preview>
       <Body style={s.body}>
         <Container style={s.container}>
           <Text style={s.brand}>KOPI MALAY × ROUTE 1</Text>
-          <Heading style={s.heading}>Order received</Heading>
-          <Text>{name ? `Hi ${name},` : "Hi there,"}</Text>
-          <Text>Thanks for your order <strong>{orderNumber}</strong>{total ? ` (${total})` : ""}. We're checking your payment proof now — your order is <strong>Pending Verification</strong>.</Text>
-          <Text>When your parcel ships, we'll email you the courier tracking number. Use the button below anytime to see your order's latest status. Keep this email: the link is private to you.</Text>
-          {link && <Button href={link} style={s.button}>View order status</Button>}
-          <Text style={s.muted}>If the button doesn't work, copy this link into your browser: {link}</Text>
+          <Heading style={s.heading}>{et(lang, "rHead")}</Heading>
+          <Text>{greeting(lang, name)}</Text>
+          <Text>{et(lang, "rBody", { n: orderNumber, total: total ? ` (${total})` : "" })}</Text>
+          <Text>{et(lang, "rBody2")}</Text>
+          {link && <Button href={link} style={s.button}>{et(lang, "view")}</Button>}
+          <Text style={s.muted}>{et(lang, "copyLink")} {link}</Text>
         </Container>
       </Body>
     </Html>
@@ -25,17 +26,17 @@ function OrderReceived({ name, orderNumber, total, link }: Props) {
 }
 
 const s = {
-  body: { backgroundColor: "#ffffff", color: "#252525", fontFamily: "'DM Sans', Arial, sans-serif" },
+  body: { backgroundColor: "#ffffff", color: "#252525", fontFamily: EMAIL_FONT },
   container: { maxWidth: "520px", padding: "32px 24px" },
   brand: { fontSize: "12px", fontWeight: 700, color: "#555555" },
-  heading: { fontFamily: "'Space Grotesk', Arial, sans-serif", fontSize: "26px", fontWeight: 700 },
+  heading: { fontFamily: EMAIL_FONT, fontSize: "26px", fontWeight: 700 },
   button: { backgroundColor: "#111111", color: "#ffffff", borderRadius: "6px", padding: "12px 20px", fontWeight: 700, textDecoration: "none" },
   muted: { color: "#555555", fontSize: "12px", lineHeight: "18px", wordBreak: "break-all" as const },
 };
 
 export const template = {
   component: OrderReceived,
-  subject: (d: Record<string, any>) => `Order ${d["orderNumber"] ?? ""} received — Kopi Malay`,
+  subject: (d: Record<string, any>) => et(d["lang"], "rSubj", { n: d["orderNumber"] ?? "" }),
   displayName: "Order received (guest tracking link)",
   previewData: { name: "Ahmad", orderNumber: "KM-12345", total: "RM 45.00", link: "https://kopimalay.com/order-success?ref=KM-12345&t=example" },
 } satisfies TemplateEntry;

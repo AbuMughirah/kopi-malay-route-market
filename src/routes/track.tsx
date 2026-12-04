@@ -43,7 +43,7 @@ function TrackPage() {
     if (!parsed.success) { setError(parsed.error.issues[0]?.message ?? t("tr.checkDetails")); return; }
     setBusy(true); setError(null); setSent(null);
     try {
-      const r = await lookup({ data: { ref: parsed.data.ref, email: parsed.data.email } });
+      const r = await lookup({ data: { ref: parsed.data.ref, email: parsed.data.email, language: lang } });
       if (r.ok) setSent(LOOKUP_SENT); else setError(r.message === LOOKUP_LIMITED ? LOOKUP_LIMITED : DICT.en["tr.checkDetails"]);
     } catch {
       setError(DICT.en["tr.error"]);

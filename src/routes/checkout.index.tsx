@@ -196,7 +196,7 @@ function Checkout() {
     setBusy(true);
     try {
       const fd = new FormData();
-      fd.append("payload", JSON.stringify({ ...capitalizeFormDetails(f), country, ref, promoCode: promo?.code, items: items.map((i) => ({ productId: i.productId, variant: i.variant, quantity: i.quantity })) }));
+      fd.append("payload", JSON.stringify({ ...capitalizeFormDetails(f), country, ref, promoCode: promo?.code, language: lang, items: items.map((i) => ({ productId: i.productId, variant: i.variant, quantity: i.quantity })) }));
       fd.append("receipt", receipt);
       const res = await create({ data: fd });
       try { sessionStorage.removeItem(DRAFT_KEY); } catch { /* ignore */ }

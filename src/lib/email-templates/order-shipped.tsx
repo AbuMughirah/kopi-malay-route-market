@@ -1,46 +1,43 @@
 import * as React from "react";
 import { Body, Button, Container, Head, Heading, Hr, Html, Preview, Section, Text } from "@react-email/components";
 import type { TemplateEntry } from "./registry";
+import { EMAIL_FONT, et, greeting, resolveEmailLang } from "../email-i18n";
 
 interface Props {
   name?: string; orderNumber?: string; courier?: string; trackingNumber?: string; trackUrl?: string;
-  statusLink?: string; items?: string[]; corrected?: boolean;
+  statusLink?: string; items?: string[]; corrected?: boolean; lang?: string;
 }
 
-function OrderShipped({ name, orderNumber, courier = "the courier", trackingNumber, trackUrl, statusLink, items = [], corrected }: Props) {
+function OrderShipped({ name, orderNumber, courier = "the courier", trackingNumber, trackUrl, statusLink, items = [], corrected, lang }: Props) {
   return (
-    <Html lang="en" dir="ltr">
+    <Html lang={resolveEmailLang(lang)} dir="ltr">
       <Head />
-      <Preview>{corrected ? `Updated tracking number for order ${orderNumber ?? ""}` : `Order ${orderNumber ?? ""} has shipped — track it with ${courier}`}</Preview>
+      <Preview>{corrected ? et(lang, "sPrevFix", { n: orderNumber }) : et(lang, "sPrev", { n: orderNumber, c: courier })}</Preview>
       <Body style={s.body}>
         <Container style={s.container}>
           <Text style={s.brand}>KOPI MALAY × ROUTE 1</Text>
-          <Heading style={s.heading}>{corrected ? "Updated tracking number" : "Your order has shipped!"}</Heading>
-          <Text>{name ? `Hi ${name},` : "Hi there,"}</Text>
-          <Text>
-            {corrected
-              ? <>We've corrected the tracking number for order <strong>{orderNumber}</strong>. Please use the new number below — the earlier one won't show your parcel.</>
-              : <>Good news — order <strong>{orderNumber}</strong> has left our shop in Tak and is on its way to you with <strong>{courier}</strong>.</>}
-          </Text>
+          <Heading style={s.heading}>{corrected ? et(lang, "sHeadFix") : et(lang, "sHead")}</Heading>
+          <Text>{greeting(lang, name)}</Text>
+          <Text>{corrected ? et(lang, "sBodyFix", { n: orderNumber }) : et(lang, "sBody", { n: orderNumber, c: courier })}</Text>
           <Section style={s.box}>
-            <Text style={s.label}>Courier</Text>
+            <Text style={s.label}>{et(lang, "courier")}</Text>
             <Text style={s.value}>{courier}</Text>
-            <Text style={s.label}>Tracking number</Text>
+            <Text style={s.label}>{et(lang, "tracking")}</Text>
             <Text style={s.tracking}>{trackingNumber}</Text>
-            {trackUrl && <Button href={trackUrl} style={s.button}>Track on {courier}</Button>}
+            {trackUrl && <Button href={trackUrl} style={s.button}>{et(lang, "trackOn", { c: courier })}</Button>}
           </Section>
-          <Text style={s.muted}>The first courier scan can take up to 24 hours to appear. Delivery updates come straight from {courier}, so you can check anytime without messaging us.</Text>
+          <Text style={s.muted}>{et(lang, "firstScan", { c: courier })}</Text>
           {items.length > 0 && (
             <>
               <Hr style={s.hr} />
-              <Text style={s.label}>In this parcel</Text>
+              <Text style={s.label}>{et(lang, "inParcel")}</Text>
               {items.map((i, idx) => <Text key={idx} style={s.item}>• {i}</Text>)}
             </>
           )}
           {statusLink && (
             <>
               <Hr style={s.hr} />
-              <Text style={s.muted}>See your full order anytime (keep this link private): <a href={statusLink} style={s.link}>View order status</a></Text>
+              <Text style={s.muted}>{et(lang, "seeFull")} <a href={statusLink} style={s.link}>{et(lang, "view")}</a></Text>
             </>
           )}
         </Container>
@@ -50,10 +47,10 @@ function OrderShipped({ name, orderNumber, courier = "the courier", trackingNumb
 }
 
 const s = {
-  body: { backgroundColor: "#ffffff", color: "#252525", fontFamily: "'DM Sans', Arial, sans-serif" },
+  body: { backgroundColor: "#ffffff", color: "#252525", fontFamily: EMAIL_FONT },
   container: { maxWidth: "520px", padding: "32px 24px" },
   brand: { fontSize: "12px", fontWeight: 700, color: "#555555" },
-  heading: { fontFamily: "'Space Grotesk', Arial, sans-serif", fontSize: "26px", fontWeight: 700 },
+  heading: { fontFamily: EMAIL_FONT, fontSize: "26px", fontWeight: 700 },
   box: { border: "2px solid #111111", borderRadius: "8px", padding: "16px 18px", margin: "16px 0" },
   label: { fontSize: "12px", color: "#555555", margin: "6px 0 0", textTransform: "uppercase" as const, letterSpacing: "0.05em" },
   value: { fontSize: "16px", fontWeight: 700, margin: "2px 0 0" },
@@ -67,7 +64,7 @@ const s = {
 
 export const template = {
   component: OrderShipped,
-  subject: (d: Record<string, any>) => d["corrected"] ? `Updated tracking for order ${d["orderNumber"] ?? ""} — Kopi Malay` : `Order ${d["orderNumber"] ?? ""} has shipped — Kopi Malay`,
+  subject: (d: Record<string, any>) => et(d["lang"], d["corrected"] ? "sSubjFix" : "sSubj", { n: d["orderNumber"] ?? "" }),
   displayName: "Order shipped (tracking number)",
   previewData: {
     name: "AHMAD BIN ALI", orderNumber: "KM-12345", courier: "J&T Express", trackingNumber: "630012345678",
