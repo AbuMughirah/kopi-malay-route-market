@@ -1,3 +1,5 @@
+import { useAdminI18n } from "@/hooks/use-admin-i18n";
+import { Button } from "@/components/ui/button";
 import { useServerFn } from "@tanstack/react-start";
 import { useState, type ReactNode } from "react";
 import { toast } from "sonner";
@@ -11,6 +13,7 @@ export function useReceiptLink() {
 
 /** Opens one order's payment slip in a new tab. The tab opens on click so phones don't block it as a pop-up. */
 export function ReceiptLink({ orderId, className, children }: { orderId: string; className?: string; children: ReactNode }) {
+  const { a } = useAdminI18n();
   const getLink = useReceiptLink();
   const [busy, setBusy] = useState(false);
   const open = async () => {
@@ -22,8 +25,8 @@ export function ReceiptLink({ orderId, className, children }: { orderId: string;
       if (tab) { tab.opener = null; tab.location.href = url; } else window.location.href = url;
     } catch (e) {
       tab?.close();
-      toast.error(e instanceof Error ? e.message : "Could not open the payment slip");
+      toast.error(e instanceof Error ? a(e.message) : a("Could not open the payment slip"));
     } finally { setBusy(false); }
   };
-  return <button type="button" onClick={() => { void open(); }} disabled={busy} className={className}>{busy ? "Opening…" : children}</button>;
+  return <Button variant="link" type="button" onClick={() => { void open(); }} disabled={busy} className={className}>{busy ? a("Opening…") : children}</Button>;
 }

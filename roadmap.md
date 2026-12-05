@@ -34,3 +34,5 @@
 - [x] Verify catalog photos, sizes, prices and shipping calculations (Stripe handoff verified; no payment submitted).
 - [x] Anniversary jersey prices and Thai apparel prices supplied; replace legacy apparel with the five official listings.
 - [x] Owner/Staff/Customer labels, Placed-by filter (also CSV), role change log
+
+- [x] Thai/English Admin Orders and Towing: translated staff labels, filters, detail dialogs, courier controls, owner PIN prompts, and shared navigation; preserve all server operations.

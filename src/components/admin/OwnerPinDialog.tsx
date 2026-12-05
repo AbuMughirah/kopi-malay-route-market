@@ -1,3 +1,4 @@
+import { useAdminI18n } from "@/hooks/use-admin-i18n";
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -13,6 +14,7 @@ const digits = (v: string) => v.replace(/\D/g, "").slice(0, 6);
 const time = (iso: string) => new Date(iso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 
 export function OwnerPinButton() {
+  const { a } = useAdminI18n();
   const statusFn = useServerFn(getOwnerPinStatus);
   const { data } = useQuery({ queryKey: ["owner-pin-status"], queryFn: () => statusFn() });
   const [open, setOpen] = useState(false);
@@ -20,7 +22,7 @@ export function OwnerPinButton() {
   return (
     <>
       <Button variant="outline" size="sm" onClick={() => setOpen(true)}>
-        <KeyRound className="mr-1 h-4 w-4" /> Owner PIN {data.hasPin ? "· set" : "· not set"}
+        <KeyRound className="mr-1 h-4 w-4" /> {a("Owner PIN")} {data.hasPin ? a("· set") : a("· not set")}
       </Button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-md">{open && <PinFlow status={data} />}</DialogContent>
@@ -30,6 +32,7 @@ export function OwnerPinButton() {
 }
 
 function PinFlow({ status }: { status: { hasPin: boolean; lockedUntil: string | null; email: string } }) {
+  const { a } = useAdminI18n();
   const qc = useQueryClient();
   const sendFn = useServerFn(requestOwnerPinCode);
   const setFn = useServerFn(setOwnerPin);
@@ -47,46 +50,46 @@ function PinFlow({ status }: { status: { hasPin: boolean; lockedUntil: string | 
   const send = async () => {
     setBusy(true); setErr(null);
     try { const r = await sendFn(); if (r.ok) { setSentTo(r.sentTo); setStep("code"); setCode(""); } else setErr(r.error); }
-    catch (e) { setErr(e instanceof Error ? e.message : "Could not send code"); }
+    catch (e) { setErr(e instanceof Error ? a(e.message) : a("Could not send code")); }
     finally { setBusy(false); }
   };
   const save = async () => {
     setErr(null);
-    if (!isValidCode(code)) return setErr("Enter the 6-digit code from your email.");
-    if (!isValidPin(pin)) return setErr("PIN must be exactly 6 digits.");
-    if (pin !== pin2) return setErr("The two PINs do not match.");
+    if (!isValidCode(code)) return setErr(a("Enter the 6-digit code from your email."));
+    if (!isValidPin(pin)) return setErr(a("PIN must be exactly 6 digits."));
+    if (pin !== pin2) return setErr(a("The two PINs do not match."));
     setBusy(true);
-    try { const r = await setFn({ data: { code, pin } }); if (r.ok) { setStep("done"); toast.success("Owner PIN saved"); void refresh(); } else setErr(r.error); }
-    catch (e) { setErr(e instanceof Error ? e.message : "Could not save PIN"); }
+    try { const r = await setFn({ data: { code, pin } }); if (r.ok) { setStep("done"); toast.success(a("Owner PIN saved")); void refresh(); } else setErr(r.error); }
+    catch (e) { setErr(e instanceof Error ? a(e.message) : a("Could not save PIN")); }
     finally { setBusy(false); }
   };
   const test = async () => {
     setBusy(true); setErr(null);
     try {
       const r = await testFn({ data: { pin: testPin } });
-      if (r.ok) toast.success("PIN is correct");
-      else setErr(r.reason === "locked" ? `PIN locked after 5 wrong tries. Try again after ${r.lockedUntil ? time(r.lockedUntil) : "15 minutes"}.` : r.reason === "not_set" ? "No PIN set yet." : "Wrong PIN.");
+      if (r.ok) toast.success(a("PIN is correct"));
+      else setErr(r.reason === "locked" ? a("PIN locked after 5 wrong tries. Try again after {time}.", { time: r.lockedUntil ? time(r.lockedUntil) : a("15 minutes") }) : r.reason === "not_set" ? a("No PIN set yet.") : a("Wrong PIN."));
       setTestPin(""); void refresh();
-    } catch (e) { setErr(e instanceof Error ? e.message : "Check failed"); }
+    } catch (e) { setErr(e instanceof Error ? a(e.message) : a("Check failed")); }
     finally { setBusy(false); }
   };
 
   return (
     <>
       <DialogHeader>
-        <DialogTitle>Owner PIN</DialogTitle>
-        <DialogDescription>Your 6-digit PIN is needed for refunds and undoing verified orders. Status: <b>{status.hasPin ? "set" : "not set"}</b>{status.lockedUntil && <> · locked until {time(status.lockedUntil)}</>}</DialogDescription>
+        <DialogTitle>{a("Owner PIN")}</DialogTitle>
+        <DialogDescription>{a("Your 6-digit PIN is needed for refunds and undoing verified orders. Status:")} <b>{status.hasPin ? a("set") : a("not set")}</b>{status.lockedUntil && <> · {a("locked until")} {time(status.lockedUntil)}</>}</DialogDescription>
       </DialogHeader>
       {step === "start" && (
         <div className="space-y-4">
-          <p className="text-sm text-muted-foreground">We will email a one-time code to {status.email}. The code works once and expires in 10 minutes.</p>
-          <Button onClick={send} disabled={busy} className="w-full">{busy ? "Sending…" : status.hasPin ? "Send code to change PIN" : "Send code to set PIN"}</Button>
+          <p className="text-sm text-muted-foreground">{a("We will email a one-time code to {email}. The code works once and expires in 10 minutes.", { email: status.email })}</p>
+          <Button onClick={send} disabled={busy} className="w-full">{busy ? a("Sending…") : status.hasPin ? a("Send code to change PIN") : a("Send code to set PIN")}</Button>
           {status.hasPin && (
             <div className="space-y-2 border-t pt-4">
-              <p className="text-sm font-semibold">Check your PIN</p>
+              <p className="text-sm font-semibold">{a("Check your PIN")}</p>
               <div className="flex gap-2">
                 <Input inputMode="numeric" type="password" placeholder="••••••" value={testPin} onChange={(e) => setTestPin(digits(e.target.value))} />
-                <Button variant="outline" onClick={test} disabled={busy || testPin.length !== 6}>Check</Button>
+                <Button variant="outline" onClick={test} disabled={busy || testPin.length !== 6}>{a("Check")}</Button>
               </div>
             </div>
           )}
@@ -94,16 +97,16 @@ function PinFlow({ status }: { status: { hasPin: boolean; lockedUntil: string | 
       )}
       {step === "code" && (
         <div className="space-y-3">
-          <p className="text-sm text-muted-foreground">Code sent to {sentTo}. Check your inbox (and spam folder).</p>
-          <label className="block text-sm">Email code<Input inputMode="numeric" autoComplete="one-time-code" value={code} onChange={(e) => setCode(digits(e.target.value))} placeholder="123456" /></label>
-          <label className="block text-sm">New 6-digit PIN<Input inputMode="numeric" type="password" value={pin} onChange={(e) => setPin(digits(e.target.value))} /></label>
-          <label className="block text-sm">Confirm PIN<Input inputMode="numeric" type="password" value={pin2} onChange={(e) => setPin2(digits(e.target.value))} /></label>
-          <Button onClick={save} disabled={busy} className="w-full">{busy ? "Saving…" : "Save PIN"}</Button>
-          <button type="button" className="text-xs underline text-muted-foreground" onClick={send} disabled={busy}>Send a new code</button>
+          <p className="text-sm text-muted-foreground">{a("Code sent to {email}. Check your inbox (and spam folder).", { email: sentTo })}</p>
+          <label className="block text-sm">{a("Email code")}<Input inputMode="numeric" autoComplete="one-time-code" value={code} onChange={(e) => setCode(digits(e.target.value))} placeholder="123456" /></label>
+          <label className="block text-sm">{a("New 6-digit PIN")}<Input inputMode="numeric" type="password" value={pin} onChange={(e) => setPin(digits(e.target.value))} /></label>
+          <label className="block text-sm">{a("Confirm PIN")}<Input inputMode="numeric" type="password" value={pin2} onChange={(e) => setPin2(digits(e.target.value))} /></label>
+          <Button onClick={save} disabled={busy} className="w-full">{busy ? a("Saving…") : a("Save PIN")}</Button>
+          <Button variant="link" type="button" className="text-xs underline text-muted-foreground" onClick={send} disabled={busy}>{a("Send a new code")}</Button>
         </div>
       )}
-      {step === "done" && <p className="text-sm">Your Owner PIN is saved. A security alert was sent to Telegram.</p>}
-      {err && <p className="text-sm text-destructive">{err}</p>}
+      {step === "done" && <p className="text-sm">{a("Your Owner PIN is saved. A security alert was sent to Telegram.")}</p>}
+      {err && <p className="text-sm text-destructive">{a(err)}</p>}
     </>
   );
 }

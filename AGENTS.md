@@ -41,3 +41,5 @@
 - Role badges come from `src/lib/roles.ts` on the server; browser never derives roles.
 - Income/Orders dates and charts use Bangkok-time helpers in `src/lib/income.ts`.
 - Analytics: `recordVisit` → service-only `traffic_events` (no IP/cookies, no bots/staff); admin report prunes >90d.
+
+- Staff Orders/Towing display strings use the browser-safe admin dictionary through the existing language context; EN/Thai controls reuse its persisted choice, while identifiers, server actions and unmatched diagnostics remain unchanged.
