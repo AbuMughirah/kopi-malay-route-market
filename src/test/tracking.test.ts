@@ -102,3 +102,18 @@ describe("tracking link emails", () => {
     expect(shouldSendTrackingLink({ matched: true, hasToken: true, recentSends: LOOKUP_LIMITS.sendsPerOrder })).toBe(false);
   });
 });
+
+import { eastMalaysiaStateForPostcode, ValidatedCheckoutDetails } from "@/lib/checkout-validation";
+describe("east malaysia postcode check", () => {
+  const base = { name: "A", phone: "0123456789", email: "a@b.com", address: "123 Jalan", city: "KK", country: "Malaysia" as const };
+  it("maps postcodes", () => {
+    expect(eastMalaysiaStateForPostcode("88000")).toBe("Sabah");
+    expect(eastMalaysiaStateForPostcode("93050")).toBe("Sarawak");
+    expect(eastMalaysiaStateForPostcode("50000")).toBeNull();
+  });
+  it("rejects a Sabah postcode with a peninsular state", () => {
+    expect(ValidatedCheckoutDetails.safeParse({ ...base, postcode: "88000", state: "Selangor" }).success).toBe(false);
+    expect(ValidatedCheckoutDetails.safeParse({ ...base, postcode: "50000", state: "Sabah" }).success).toBe(false);
+    expect(ValidatedCheckoutDetails.safeParse({ ...base, postcode: "88000", state: "Sabah" }).success).toBe(true);
+  });
+});

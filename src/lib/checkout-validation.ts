@@ -16,10 +16,26 @@ export const CheckoutDetails = z.object({
   country: z.enum(["Malaysia", "Thailand"], { message: "Please select Malaysia or Thailand for delivery." }),
 });
 
-export function validateDeliveryState(data: { country: string; state: string }, ctx: z.RefinementCtx) {
+export function validateDeliveryState(data: { country: string; state: string; postcode?: string }, ctx: z.RefinementCtx) {
   if (data.country === "Malaysia" && !(MY_STATES as readonly string[]).includes(data.state)) {
     ctx.addIssue({ code: "custom", path: ["state"], message: "Please choose a Malaysian state." });
   }
+  if (data.country === "Malaysia" && data.postcode) {
+    const expected = eastMalaysiaStateForPostcode(data.postcode);
+    const isEast = data.state === "Sabah" || data.state === "Sarawak";
+    if (expected ? data.state !== expected : isEast) {
+      ctx.addIssue({ code: "custom", path: ["postcode"], message: "This postcode does not match the selected state." });
+    }
+  }
+}
+
+/** Sabah postcodes are 88000–91399, Sarawak 93000–98999; used so the East Malaysia surcharge follows the real address. */
+export function eastMalaysiaStateForPostcode(postcode: string): "Sabah" | "Sarawak" | null {
+  if (!/^\d{5}$/.test(postcode)) return null;
+  const n = Number(postcode);
+  if (n >= 88000 && n <= 91399) return "Sabah";
+  if (n >= 93000 && n <= 98999) return "Sarawak";
+  return null;
 }
 
 export const ValidatedCheckoutDetails = CheckoutDetails.superRefine(validateDeliveryState);

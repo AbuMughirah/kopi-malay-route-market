@@ -227,7 +227,7 @@ export const submitManualOrder = createServerFn({ method: "POST" })
     // Stock is deducted only when an admin verifies payment (see updateOrder).
 
     try {
-      const { data: signed } = await supabaseAdmin.storage.from("payment-receipts").createSignedUrl(path, 60 * 60 * 24 * 7);
+      const { data: signed } = await supabaseAdmin.storage.from("payment-receipts").createSignedUrl(path, 300);
       const url = signed?.signedUrl ?? "";
       const m = (v: number) => formatMoney(v, currency);
       const text = [
@@ -255,7 +255,7 @@ export const submitManualOrder = createServerFn({ method: "POST" })
         `• Shipping: ${m(ship)}`,
         `• <b>Total Paid: ${m(total)}</b>`,
         ``,
-        url ? `📄 <a href="${url}">View receipt</a> (link valid 7 days)` : `📄 Receipt saved (link unavailable)`,
+        `📄 Receipt attached above — open the order in Admin → Orders to view the slip`,
       ].join("\n");
       await notifyTelegram(text, url, ext === "pdf");
     } catch (e) {

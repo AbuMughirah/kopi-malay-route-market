@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 /** Browser-safe rules for the public "Track my order" request (order number + checkout email). */
-export const LOOKUP_LIMITS = { perClient: 10, perEmail: 10, perOrder: 5, sendsPerOrder: 3, windowMs: 3600_000 } as const;
+export const LOOKUP_LIMITS = { perClient: 10, perEmail: 10, perOrder: 5, sendsPerOrder: 1, windowMs: 3600_000 } as const;
 /** Same reply whether or not the details match, so the form never confirms which orders or emails exist. */
 export const LOOKUP_SENT = "If that order number matches the email you used at checkout, we've just emailed you a private link to your order status and tracking. It can take a few minutes — check your spam folder too.";
 export const LOOKUP_LIMITED = "Too many attempts. Please wait an hour and try again, or open the status link in your order confirmation email.";

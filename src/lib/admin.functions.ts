@@ -60,7 +60,7 @@ async function loadRoleIndex(admin: Awaited<ReturnType<typeof adminClient>>): Pr
 }
 
 /** Courier-label previews expire quickly so a revoked staff member cannot keep reusing a copied link. */
-const LABEL_LINK_TTL_SECONDS = 300;
+const LABEL_LINK_TTL_SECONDS = 60;
 
 async function loadOrders(admin: Awaited<ReturnType<typeof adminClient>>): Promise<AdminOrder[]> {
   const idx = await loadRoleIndex(admin);
@@ -121,7 +121,7 @@ export const updateOrder = createServerFn({ method: "POST" }).middleware([requir
   .inputValidator((d: unknown) => z.object({
     id: z.string().uuid(),
     action: z.enum(ORDER_ACTIONS),
-    tracking_number: z.string().trim().max(80).optional(),
+    tracking_number: z.string().trim().max(40).regex(/^[A-Za-z0-9-]*$/, "Tracking number may only contain letters, numbers and dashes.").optional(),
     promo_thb: z.number().min(0).max(10000000).multipleOf(0.01).optional(),
     reason: z.string().trim().max(200).optional(),
   }).parse(d))
@@ -418,7 +418,7 @@ export const listTowing = createServerFn({ method: "POST" }).middleware([require
   if (error) throw new Error(error.message);
   const rows = data ?? [];
   const paths = rows.flatMap((r) => r.photo_paths ?? []);
-  const signed = paths.length ? (await admin.storage.from("payment-receipts").createSignedUrls(paths, 3600)).data ?? [] : [];
+  const signed = paths.length ? (await admin.storage.from("payment-receipts").createSignedUrls(paths, 60)).data ?? [] : [];
   const url = new Map(signed.map((s) => [s.path, s.signedUrl]));
   return rows.map((r) => ({ ...r, photo_urls: (r.photo_paths ?? []).map((p) => url.get(p)).filter(Boolean) as string[] }));
 });
